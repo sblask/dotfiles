@@ -52,6 +52,6 @@ command! RelativeNumber      set relativenumber!
 command! ReloadConfig source $MYVIMRC
 command! SudoWrite w !SUDO_ASKPASS=`which /usr/lib/openssh/gnome-ssh-askpass` sudo tee % > /dev/null
 command! Todo Gcd | Ack! "TODO|FIXME"
-command! WindowsToLinux :%s/$//
+command! WindowsToLinux :%s/\r$//
 
 command! ToggleDiagnostics lua if (vim.diagnostic.is_disabled(0)) then vim.diagnostic.enable(0) else vim.diagnostic.disable(0) end
