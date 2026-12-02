@@ -16,8 +16,6 @@ augroup autocommands
     autocmd FocusLost    *                 stopinsert | silent! wall!
     " for breuckelen/vim-resize
     autocmd BufEnter     *                 let g:resize_count = 5
-    " make sure no comment highlighting is applied to regular code
-    autocmd BufEnter     *                 :syntax sync fromstart
     " highlight yanked text
     autocmd TextYankPost *                 silent! lua vim.hl.on_yank { higroup='Search', timeout=1000 }
     " trim newlines at the end of the file - uses \v to avoid regex escaping
