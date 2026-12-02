@@ -21,12 +21,12 @@ vim.filetype.add({
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = {
-        "css ",
+        "css",
         "html",
         "make",
-        "sh  ",
+        "sh",
         "yaml",
-        "zsh ",
+        "zsh",
     },
     callback = function()
         vim.opt_local.iskeyword:append("-")
