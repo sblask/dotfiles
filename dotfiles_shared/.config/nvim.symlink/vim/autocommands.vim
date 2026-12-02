@@ -19,7 +19,7 @@ augroup autocommands
     " make sure no comment highlighting is applied to regular code
     autocmd BufEnter     *                 :syntax sync fromstart
     " highlight yanked text
-    autocmd TextYankPost *                 au TextYankPost * silent! lua vim.highlight.on_yank { higroup='IncSearch', timeout=1000 }
+    autocmd TextYankPost *                 silent! lua vim.hl.on_yank { higroup='Search', timeout=1000 }
     " trim newlines at the end of the file - uses \v to avoid regex escaping
     autocmd BufWritePre  *                 silent! :%s#\v($\n)+%$##
     " exit vim-visual-multi on save
