@@ -15,7 +15,7 @@ vim.filetype.add({
         [vim.fn.expand("~/.aws/config")] = "dosini",
     },
     pattern = {
-        [".*/ansible/.*"] = "ansible",
+        [".*/ansible/.*%.ya?ml"] = "ansible",
     },
 })
 
