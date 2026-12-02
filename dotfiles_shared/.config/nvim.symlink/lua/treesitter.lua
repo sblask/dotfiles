@@ -42,6 +42,7 @@ vim.api.nvim_create_autocmd("FileType", {
         "markdown",
         "python",
         "rust",
+        "sh",
         "terraform",
         "typescript",
         "typescriptreact",
