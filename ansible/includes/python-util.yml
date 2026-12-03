@@ -1,8 +1,8 @@
 - name: "Python package {{ package.key }}: Create virtualenv"
   shell: |
-    python3.12 -m venv {{ target_directory }}/.opt/{{ package.key }}
+    python3.13 -m venv --clear {{ target_directory }}/.opt/{{ package.key }}
   args:
-    creates: "{{ target_directory }}/.opt/{{ package.key }}"
+    creates: "{{ target_directory }}/.opt/{{ package.key }}/bin/python3.13"
     executable: /bin/bash
   environment:
     PATH: |
@@ -17,13 +17,13 @@
   command: |
     {{ target_directory }}/.opt/{{ package.key }}/bin/python -m pip install --requirement {{ playbook_dir }}/../requirements-essential.txt
   register: essential_requirements_install
-  changed_when: essential_requirements_install.stdout_lines[-1] is match("Successfully installed .*")
+  changed_when: essential_requirements_install.stdout is search("^Successfully installed ", multiline=True)
 
 - name: "Python package {{ package.key }}: Install requirements"
   command: |
     {{ target_directory }}/.opt/{{ package.key }}/bin/pip install --requirement {{ playbook_dir }}/includes/requirements-{{ package.key }}.txt
   register: requirements_install
-  changed_when: requirements_install.stdout_lines[-1] is match("Successfully installed .*")
+  changed_when: requirements_install.stdout is search("^Successfully installed ", multiline=True)
 
 - name: "Python package {{ package.key }}: Add link in .bin"
   file:
