@@ -18,6 +18,8 @@ jobs:
     env:
       ANSIBLE_PYTHON_INTERPRETER: /usr/bin/python3
       ASDF_DATA_DIR: /tmp/dotfiles-ansible-test/.asdf
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_API_TOKEN: ${{ github.token }}
       TARGET_DIRECTORY: /tmp/dotfiles-ansible-test
 
     steps:
