@@ -58,7 +58,7 @@
       shell: |
         set -o pipefail
         # another `asdf install` should give: `version x.x.x of <PLUGIN> is already installed` on stderr
-        asdf install {{ item.plugin }} {{ item.version }} 2>&1 1>/dev/null | awk '{print $2}'
+        asdf install {{ item.plugin }} {{ item.version }} 2>&1 1>/dev/null | awk '/is already installed/ {print $2}'
       args:
         executable: /bin/bash
       register: installed_version
