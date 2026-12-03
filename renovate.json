@@ -9,12 +9,21 @@
         "/^.github/workflows/pre-commit\\.yml$/",
         "/^ansible/appimages\\.yml$/",
         "/^ansible/asdf\\.yml$/",
-        "/^ansible/utils\\.yml$/",
-        "/^ansible/utils-rust\\.yml$/"
+        "/^ansible/utils\\.yml$/"
       ],
       "matchStrings": [
         "v?(?<currentValue>[.0-9]+)  # renovate: (?<depName>[^ \\n]+)",
         "version: (?<currentValue>[.0-9]+)  # renovate: (?<depName>[^ \\n]+)"
+      ]
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "crate",
+      "managerFilePatterns": [
+        "/^ansible/utils-rust\\.yml$/"
+      ],
+      "matchStrings": [
+        "(?<currentValue>[.0-9]+)  # renovate: (?<depName>[^ \\n]+)"
       ]
     }
   ],
@@ -86,8 +95,6 @@
         "schedule:monthly"
       ],
       "matchPackageNames": [
-        "JohnnyMorganz/StyLua",
-        "Kampfkarren/selene",
         "aws-cli",
         "cli/cli",
         "editorconfig-checker/editorconfig-checker",
@@ -98,7 +105,9 @@
         "pipx",
         "pre-commit/pre-commit",
         "pyright",
-        "renovatebot/pre-commit-hooks"
+        "renovatebot/pre-commit-hooks",
+        "selene",
+        "stylua"
       ],
       "matchUpdateTypes": [
         "minor",

@@ -3,8 +3,8 @@
 
   vars:
     packages:
-      selene: 0.31.0  # renovate: Kampfkarren/selene
-      stylua: 2.6.0  # renovate: JohnnyMorganz/StyLua
+      selene: 0.31.0  # renovate: selene
+      stylua: 2.6.0  # renovate: stylua
 
   tasks:
 
