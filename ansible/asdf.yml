@@ -14,7 +14,7 @@
         # not `latest:3.13` as that picks the free-threaded build (3.13.Xt)
         version: $(asdf list all python 3.13 | grep --extended-regexp '^3\.13\.[0-9]+$' | tail -1)
       - plugin: rust
-        version: 1.100.0  # renovate: rust-lang/rust
+        version: 1.100.1  # renovate: rust-lang/rust
         additional_option: https://github.com/asdf-community/asdf-rust.git
 
       - plugin: direnv
