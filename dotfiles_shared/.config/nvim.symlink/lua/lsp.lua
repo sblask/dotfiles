@@ -174,11 +174,17 @@ vim.lsp.enable("ts_ls")
 vim.lsp.config("ts_ls", {
     on_attach = function(client, buffer)
         local function goto_source_definition()
-            local position_params = vim.lsp.util.make_position_params(0, "utf-8")
-            client:exec_cmd({
+            local position_params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+            client:request("workspace/executeCommand", {
                 command = "_typescript.goToSourceDefinition",
                 arguments = { vim.api.nvim_buf_get_name(0), position_params.position },
-            })
+            }, function(err, result)
+                if err or result == nil or #result == 0 then
+                    vim.lsp.buf.definition()
+                    return
+                end
+                vim.lsp.util.show_document(result[1], client.offset_encoding)
+            end, buffer)
         end
         local opts = { buffer = buffer }
         vim.keymap.set("n", "<leader>ds", goto_source_definition, opts)
@@ -192,17 +198,6 @@ vim.lsp.config("ts_ls", {
             }, { bufnr = buffer })
         end, { desc = "Organize imports" })
     end,
-    handlers = {
-        ["workspace/executeCommand"] = function(_err, result, ctx, _config)
-            if ctx.params.command ~= "_typescript.goToSourceDefinition" then
-                return
-            end
-            if result == nil or #result == 0 then
-                return
-            end
-            vim.lsp.util.show_document(result[1], "utf-8")
-        end,
-    },
     init_options = {
         preferences = {
             disableSuggestions = true,
