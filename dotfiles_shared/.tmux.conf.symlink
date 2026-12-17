@@ -86,6 +86,7 @@ bind-key C-u {
 set-option -sa terminal-features ',xterm-256color:RGB'
 
 set-option -g base-index 1
+set-option -g dark-theme-yellow yellow
 set-option -g mouse on
 set-option -g renumber-windows on
 set-option -g pane-active-border-style fg=colour24
