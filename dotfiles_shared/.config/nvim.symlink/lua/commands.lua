@@ -3,10 +3,7 @@ vim.api.nvim_create_user_command("LspInfo", "checkhealth vim.lsp", {
 })
 
 local function open_lsp_log(_)
-    local state_path = vim.fn.stdpath("state")
-    local log_path = vim.fs.joinpath(state_path, "lsp.log")
-
-    vim.cmd(string.format("edit %s", log_path))
+    vim.cmd.edit(vim.lsp.log.get_filename())
 end
 
 vim.api.nvim_create_user_command("LspLog", open_lsp_log, {

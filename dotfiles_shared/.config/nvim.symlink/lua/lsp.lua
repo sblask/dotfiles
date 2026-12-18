@@ -42,7 +42,7 @@ local toggle_virtual_lines = function()
 end
 
 local map_keys = function(buffer)
-    local opts = { buffer = buffer }
+    local opts = { buf = buffer }
 
     -- stylua: ignore start
     vim.keymap.set('n', "<leader>D",  vim.lsp.buf.declaration, opts)
@@ -81,7 +81,7 @@ local setup_format_on_save = function(buffer)
     local augroup_name = "lsp-format-on-save-" .. buffer
     vim.api.nvim_create_augroup(augroup_name, { clear = true })
     vim.api.nvim_create_autocmd("BufWritePre", {
-        buffer = buffer,
+        buf = buffer,
         callback = function()
             vim.lsp.buf.format()
         end,
@@ -108,14 +108,14 @@ local setup_location_list_updates = function(buffer)
     local augroup_name = "lsp-location-list-updates-" .. buffer
     vim.api.nvim_create_augroup(augroup_name, { clear = true })
     vim.api.nvim_create_autocmd("DiagnosticChanged", {
-        buffer = buffer,
+        buf = buffer,
         callback = function()
             vim.diagnostic.setloclist({ open = false })
         end,
         group = augroup_name,
     })
     vim.api.nvim_create_autocmd("BufEnter", {
-        buffer = buffer,
+        buf = buffer,
         callback = function()
             if came_from_quickfix_window() then
                 return
@@ -186,7 +186,7 @@ vim.lsp.config("ts_ls", {
                 vim.lsp.util.show_document(result[1], client.offset_encoding)
             end, buffer)
         end
-        local opts = { buffer = buffer }
+        local opts = { buf = buffer }
         vim.keymap.set("n", "<leader>ds", goto_source_definition, opts)
         -- disable formatting so prettier/null-ls can do it
         client.server_capabilities.documentFormattingProvider = false
@@ -332,7 +332,7 @@ null_ls.setup({
     debug = false,
     on_attach = function(_client, buffer)
         setup_format_on_save(buffer)
-        vim.api.nvim_buf_set_option(buffer, "formatexpr", "")
+        vim.bo[buffer].formatexpr = ""
     end,
     should_attach = function(bufnr)
         local fname = vim.api.nvim_buf_get_name(bufnr)
