@@ -142,6 +142,3 @@ require("treesitter-context").setup({
     enable = true,
     mode = "topline",
 })
-
-vim.api.nvim_set_hl(0, "@text.diff.add", { link = "DiffAdded" })
-vim.api.nvim_set_hl(0, "@text.diff.delete", { link = "DiffRemoved" })
