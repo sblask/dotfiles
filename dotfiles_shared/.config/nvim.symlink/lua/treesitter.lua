@@ -6,7 +6,6 @@ require("nvim-treesitter").install({
     "cpp",
     "css",
     "csv",
-    "diff",
     "dockerfile",
     "editorconfig",
     "git_config",
