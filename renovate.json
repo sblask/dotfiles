@@ -44,6 +44,16 @@
   "minimumReleaseAge": "1 week",
   "packageRules": [
     {
+      "allowedVersions": "<82",
+      "matchFileNames": [
+        "ansible/includes/requirements-vim-vint.txt"
+      ],
+      "matchPackageNames": [
+        "setuptools"
+      ],
+      "description": "vint needs pkg_resources, removed in setuptools 82"
+    },
+    {
       "automerge": true,
       "automergeType": "branch",
       "groupName": "actions",
