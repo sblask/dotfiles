@@ -16,8 +16,9 @@ augroup autocommands
     autocmd FocusLost    *                 stopinsert | silent! wall!
     " for breuckelen/vim-resize
     autocmd BufEnter     *                 let g:resize_count = 5
-    " highlight yanked text
+    " highlight yanked and put text
     autocmd TextYankPost *                 silent! lua vim.hl.hl_op { higroup='Search', timeout=1000 }
+    autocmd TextPutPost  *                 silent! lua vim.hl.hl_op { higroup='Search', timeout=1000 }
     " trim newlines at the end of the file - uses \v to avoid regex escaping
     autocmd BufWritePre  *                 silent! :%s#\v($\n)+%$##
     " exit vim-visual-multi on save
