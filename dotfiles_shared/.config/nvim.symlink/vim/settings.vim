@@ -6,11 +6,13 @@ set autoindent
 set autoread " reload file automatically if unchanged here but changed somewhere else
 set completeopt=menuone,noselect
 set diffopt+=algorithm:minimal
+set diffopt+=closeoff
 set diffopt+=context:9999 " disable folding
 set diffopt+=filler
 set diffopt+=indent-heuristic
 set diffopt+=inline:word
 set diffopt+=internal
+set diffopt+=linematch:60
 set expandtab
 set fileignorecase " ignore case when completing filenames
 set foldmethod=manual
