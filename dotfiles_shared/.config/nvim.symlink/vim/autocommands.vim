@@ -6,6 +6,9 @@ augroup autocommands
     autocmd VimEnter     *                 normal ]c[c
     " update diff on save
     autocmd BufWritePost *                 if &diff | diffupdate | endif
+    " make sure diff is disabled when windows close, so hidden buffers don't
+    " stay in the diff
+    autocmd WinClosed    *                 if getwinvar(str2nr(expand('<amatch>')), '&diff') | call win_execute(str2nr(expand('<amatch>')), 'diffoff') | endif
     " do not fold in diff mode
     autocmd DiffUpdated  *                 if &diff | set nofoldenable | endif
     " exit insert mode immediately while keeping leader and esc maps intact in
