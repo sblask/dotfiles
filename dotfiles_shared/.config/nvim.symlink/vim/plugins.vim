@@ -46,6 +46,7 @@ function! s:base16_customize() abort
   call Base16hi('TreesitterContext',             '',             g:base16_gui01, '',               g:base16_cterm01)
   call Base16hi('TreesitterContextLineNumber',   '',             g:base16_gui01, '',               g:base16_cterm01)
   call Base16hi('VertSplit',                     '',             'NONE',         '',               'NONE')
+  call Base16hi('MulticursorSign',               g:base16_gui09, 'NONE',         g:base16_cterm09, 'NONE')
   call Base16hi('YankDiff',                      '',             '',             '',               '',               'reverse')
 
 endfunction
