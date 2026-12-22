@@ -20,12 +20,12 @@ augroup autocommands
     " for breuckelen/vim-resize
     autocmd BufEnter     *                 let g:resize_count = 5
     " highlight yanked and put text
-    autocmd TextYankPost *                 silent! lua vim.hl.hl_op { higroup='Search', timeout=1000 }
-    autocmd TextPutPost  *                 silent! lua vim.hl.hl_op { higroup='Search', timeout=1000 }
+    " diff highlights override other highlights, so use YankDiff for diffs
+    " which uses the only exception `reverse`
+    autocmd TextYankPost *                 silent! lua vim.hl.hl_op { higroup=vim.wo.diff and 'YankDiff' or 'Search', timeout=1000 }
+    autocmd TextPutPost  *                 silent! lua vim.hl.hl_op { higroup=vim.wo.diff and 'YankDiff' or 'Search', timeout=1000 }
     " trim newlines at the end of the file - uses \v to avoid regex escaping
     autocmd BufWritePre  *                 silent! :%s#\v($\n)+%$##
-    " exit vim-visual-multi on save
-    autocmd BufWrite     *                 try | silent call vm#reset() | catch | endtry
     " show diagnostic after `updatetime` milliseconds
     autocmd CursorHold   *                 lua vim.diagnostic.open_float({focus=false, scope="cursor"})
 augroup END
