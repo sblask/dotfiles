@@ -37,7 +37,7 @@ function! s:base16_customize() abort
   call Base16hi('DiffText',                      g:base16_gui09, '',             g:base16_cterm09, '')
   call Base16hi('FoldColumn',                    '',             'NONE',         '',               'NONE')
   call Base16hi('LineNr',                        '',             'NONE',         '',               'NONE')
-  " diff colours replace these colours but not the underline
+  " diff colours and search highlight replace these colours but not the underline
   call Base16hi('MCursor',                       g:base16_gui01, g:base16_gui09, g:base16_cterm01, g:base16_cterm09, 'underline')
   call Base16hi('MCursorVisual',                 g:base16_gui01, g:base16_gui09, g:base16_cterm01, g:base16_cterm09, 'underline')
   call Base16hi('MatchParen',                    '',             'NONE',         '',               'NONE',           'underline')
