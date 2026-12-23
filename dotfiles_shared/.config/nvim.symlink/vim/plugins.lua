@@ -35,7 +35,6 @@ vim.pack.add({
     "https://github.com/gbprod/none-ls-shellcheck.nvim",
     "https://github.com/junegunn/fzf",
     "https://github.com/junegunn/fzf.vim",
-    "https://github.com/mg979/vim-visual-multi",
     "https://github.com/michaeljsmith/vim-indent-object",
     "https://github.com/mileszs/ack.vim",
     "https://github.com/neovim/nvim-lspconfig",

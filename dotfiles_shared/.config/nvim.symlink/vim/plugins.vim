@@ -64,25 +64,3 @@ let g:fzf_nvim_statusline = 0
 
 let g:netrw_banner = 0 " no header, toggle with I
 let g:netrw_liststyle = 3 " tree view
-
-
-let g:VM_maps = {}
-let g:VM_maps['Align'] = '<leader>a'
-let g:VM_maps['Duplicate'] = ''
-let g:VM_maps['Find Subword Under'] = '' " unset this to make VMVisualBlock work
-let g:VM_maps['Remove Region'] = '<c-x>'
-let g:VM_maps['Skip Region'] = '<c-s>'
-
-function VMVisualBlock() abort
-    if mode() ==# ''
-        return "\<Plug>(VM-Visual-Cursors)"
-    else
-        return "\<Plug>(VM-Find-Subword-Under)"
-    endif
-endfunction
-xmap <expr> <c-n> VMVisualBlock()
-
-augroup visual_multi_autocommands
-    autocmd!
-    autocmd User visual_multi_mappings nmap <buffer> p "+<Plug>(VM-p-Paste)
-augroup END
